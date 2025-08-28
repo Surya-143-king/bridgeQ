@@ -69,9 +69,9 @@ export default function SignUpPage() {
   return (
     <Card className="mx-auto max-w-sm w-full">
       <CardHeader>
-        <CardTitle className="text-2xl font-headline">Sign Up</CardTitle>
+        <CardTitle className="text-2xl font-headline">Create your Account</CardTitle>
         <CardDescription>
-          Enter your information to create an account
+          Join BridgeQ and start your journey in the quantum & AI industry.
         </CardDescription>
       </CardHeader>
       <CardContent>

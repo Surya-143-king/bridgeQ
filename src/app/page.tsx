@@ -92,11 +92,10 @@ export default function LandingPage() {
           <div className="container mx-auto px-4 md:px-6 text-center">
             <div className="max-w-3xl mx-auto">
               <h1 className="text-4xl font-headline font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl">
-                The Quantum Leap for Your Career Starts Here
+                The Quantum Leap for Your Career Starts with BridgeQ
               </h1>
               <p className="mt-6 text-lg leading-8 text-muted-foreground">
-                BridgeQ connects ambitious students with pioneering startups in
-                quantum computing and AI. Find your next big opportunity today.
+                BridgeQ is the ultimate platform connecting ambitious students with pioneering startups in quantum computing and artificial intelligence. Discover your next big opportunity and bridge the gap between academia and industry.
               </p>
               <div className="mt-10 flex items-center justify-center gap-x-6">
                 <Button size="lg" asChild>

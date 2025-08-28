@@ -57,9 +57,9 @@ export default function SignInPage() {
   return (
     <Card className="mx-auto max-w-sm w-full">
       <CardHeader>
-        <CardTitle className="text-2xl font-headline">Sign In</CardTitle>
+        <CardTitle className="text-2xl font-headline">Welcome Back!</CardTitle>
         <CardDescription>
-          Enter your email below to sign in to your account
+          Sign in to continue to your BridgeQ account.
         </CardDescription>
       </CardHeader>
       <CardContent>
