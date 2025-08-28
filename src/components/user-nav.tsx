@@ -1,3 +1,6 @@
+
+"use client";
+
 import {
   Avatar,
   AvatarFallback,
@@ -14,24 +17,36 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { CreditCard, LogOut, Settings, User } from "lucide-react"
+import { auth } from "@/lib/firebase";
+import { signOut } from "firebase/auth";
+import { useRouter } from "next/navigation";
+import React from "react";
 
 export function UserNav() {
+  const router = useRouter();
+  const user = auth.currentUser;
+
+  const handleSignOut = async () => {
+    await signOut(auth);
+    router.push('/auth/sign-in');
+  }
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="relative h-10 w-10 rounded-full">
           <Avatar className="h-10 w-10">
-            <AvatarImage src="https://picsum.photos/100" data-ai-hint="user avatar" alt="User" />
-            <AvatarFallback>Q</AvatarFallback>
+            <AvatarImage src={user?.photoURL ?? "https://picsum.photos/100"} data-ai-hint="user avatar" alt="User" />
+            <AvatarFallback>{user?.email?.[0].toUpperCase() ?? 'Q'}</AvatarFallback>
           </Avatar>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56" align="end" forceMount>
         <DropdownMenuLabel className="font-normal">
           <div className="flex flex-col space-y-1">
-            <p className="text-sm font-medium leading-none">Quantum User</p>
+            <p className="text-sm font-medium leading-none">{user?.displayName ?? 'Quantum User'}</p>
             <p className="text-xs leading-none text-muted-foreground">
-              user@bridgeq.com
+              {user?.email}
             </p>
           </div>
         </DropdownMenuLabel>
@@ -51,7 +66,7 @@ export function UserNav() {
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem>
+        <DropdownMenuItem onClick={handleSignOut}>
           <LogOut />
           <span>Log out</span>
         </DropdownMenuItem>

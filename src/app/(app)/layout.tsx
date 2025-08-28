@@ -1,7 +1,8 @@
+
 "use client"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-
+import React from 'react'
 import {
   SidebarProvider,
   Sidebar,
@@ -17,6 +18,9 @@ import {
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import type { NavItem } from "@/lib/types"
+import { onAuthStateChanged, User } from "firebase/auth";
+import { auth } from "@/lib/firebase";
+import { useRouter } from "next/navigation";
 
 import {
   LayoutDashboard,
@@ -29,6 +33,7 @@ import {
   Settings,
 } from "lucide-react"
 import { UserNav } from "@/components/user-nav"
+import { Skeleton } from "@/components/ui/skeleton"
 
 const navItems: NavItem[] = [
   { title: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
@@ -41,6 +46,34 @@ const navItems: NavItem[] = [
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
+  const [user, setUser] = React.useState<User | null>(null);
+  const [loading, setLoading] = React.useState(true);
+  const router = useRouter();
+
+  React.useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      if (user) {
+        setUser(user);
+      } else {
+        router.push("/auth/sign-in");
+      }
+      setLoading(false);
+    });
+
+    return () => unsubscribe();
+  }, [router]);
+
+  if (loading) {
+    return (
+        <div className="flex h-screen w-full items-center justify-center">
+            <Loader2 className="h-12 w-12 animate-spin text-primary" />
+        </div>
+    )
+  }
+
+  if (!user) {
+    return null; // or a redirect component
+  }
 
   return (
     <SidebarProvider>
@@ -89,5 +122,24 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         <main>{children}</main>
       </SidebarInset>
     </SidebarProvider>
+  )
+}
+
+function Loader2(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...props}
+    >
+      <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+    </svg>
   )
 }
