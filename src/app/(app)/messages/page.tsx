@@ -5,7 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
-import { Paperclip, SendHoriz, Phone, Video } from "lucide-react";
+import { Paperclip, SendHorizontal, Phone, Video } from "lucide-react";
 
 const conversations = [
   { name: 'Alice from QuantumLeap', lastMessage: 'Sounds great, let\'s chat tomorrow.', time: '10:42 AM', unread: 2, avatar: 'https://picsum.photos/100?random=5' },
@@ -91,7 +91,7 @@ export default function MessagesPage() {
                             <Input placeholder="Type a message..." className="pr-24"/>
                             <div className="absolute top-1/2 right-2 -translate-y-1/2 flex items-center gap-1">
                                 <Button variant="ghost" size="icon"><Paperclip className="h-5 w-5"/></Button>
-                                <Button size="sm"><SendHoriz className="h-4 w-4"/></Button>
+                                <Button size="sm"><SendHorizontal className="h-4 w-4"/></Button>
                             </div>
                         </div>
                     </div>
