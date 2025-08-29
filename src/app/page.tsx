@@ -73,8 +73,11 @@ export default function LandingPage() {
             </Link>
           </nav>
           <div className="flex items-center gap-2">
+             <Button variant="ghost" asChild>
+              <Link href="/sign-in">Sign In</Link>
+            </Button>
             <Button asChild>
-              <Link href="/dashboard">Get Started</Link>
+              <Link href="/sign-up">Sign Up</Link>
             </Button>
           </div>
         </div>
@@ -96,7 +99,7 @@ export default function LandingPage() {
               </p>
               <div className="mt-10 flex items-center justify-center gap-x-6">
                 <Button size="lg" asChild>
-                  <Link href="/dashboard">Get Started</Link>
+                  <Link href="/sign-up">Get Started</Link>
                 </Button>
                 <Button size="lg" variant="outline" asChild>
                   <Link href="#features">Learn More</Link>

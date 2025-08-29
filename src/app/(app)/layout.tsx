@@ -1,8 +1,8 @@
 
 "use client"
 import Link from "next/link"
-import { usePathname } from "next/navigation"
-import React from 'react'
+import { usePathname, useRouter } from "next/navigation"
+import React, { useEffect } from 'react'
 import {
   SidebarProvider,
   Sidebar,
@@ -28,6 +28,8 @@ import {
   Loader2,
 } from "lucide-react"
 import { UserNav } from "@/components/user-nav"
+import { onAuthStateChanged } from "firebase/auth"
+import { auth } from "@/lib/firebase"
 
 const navItems: NavItem[] = [
   { title: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
@@ -39,7 +41,29 @@ const navItems: NavItem[] = [
 ]
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname()
+  const pathname = usePathname();
+  const router = useRouter();
+  const [loading, setLoading] = React.useState(true);
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      if (!user) {
+        router.push('/sign-in');
+      } else {
+        setLoading(false);
+      }
+    });
+
+    return () => unsubscribe();
+  }, [router]);
+
+  if (loading) {
+    return (
+      <div className="flex h-screen items-center justify-center">
+        <Loader2 className="h-12 w-12 animate-spin text-primary" />
+      </div>
+    );
+  }
   
   return (
     <SidebarProvider>
