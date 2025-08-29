@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { SidebarTrigger } from "@/components/ui/sidebar"
 import { UserNav } from "@/components/user-nav"
 import { Button } from "@/components/ui/button";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, RefreshCw } from "lucide-react";
 
 type HeaderProps = {
   title: string;
@@ -22,6 +22,9 @@ export function Header({ title }: HeaderProps) {
             </div>
             <Button variant="ghost" size="icon" onClick={() => router.back()} className="h-8 w-8">
               <ArrowLeft className="h-5 w-5" />
+            </Button>
+            <Button variant="ghost" size="icon" onClick={() => window.location.reload()} className="h-8 w-8">
+                <RefreshCw className="h-5 w-5" />
             </Button>
         </div>
         <div className="flex flex-1 items-center justify-between">
