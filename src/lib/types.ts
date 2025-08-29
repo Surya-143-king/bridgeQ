@@ -19,6 +19,9 @@ export type Job = {
   role: string;
   location: string;
   keywords: string[];
+  category: string;
+  level: string;
+  link: string;
 };
 
 export type Project = {

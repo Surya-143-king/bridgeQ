@@ -43,12 +43,108 @@ export const applications: Application[] = [
 ];
 
 export const jobs: Job[] = [
-  { id: 'j1', company: 'QuantumLeap', role: 'Quantum Engineer', location: 'Remote', keywords: ['QML', 'Qiskit', 'Cryo'] },
-  { id: 'j2', company: 'Innovatech', role: 'Deep Tech Analyst', location: 'New York, NY', keywords: ['AI', 'VC', 'Analysis'] },
-  { id: 'j3', company: 'PsiQuantum', role: 'Photonics Specialist', location: 'Palo Alto, CA', keywords: ['Photonics', 'Hardware'] },
-  { id: 'j4', company: 'AI Forge', role: 'Machine Learning Intern', location: 'Boston, MA', keywords: ['PyTorch', 'Internship'] },
-  { id: 'j5', company: 'Rigetti Computing', role: 'Quantum Hardware Engineer', location: 'Fremont, CA', keywords: ['Hardware', 'Quantum'] },
+  {
+    "id": "1",
+    "company": "IBM",
+    "category": "Research",
+    "role": "IBM Quantum Developer Advocate EMEA",
+    "level": "Professional",
+    "location": "Multiple Cities",
+    "link": "https://ibmglobal.avature.net/en_IN/careers/JobDetail?jobId=50523&source=WEB_Search_INDIA",
+    "keywords": ["Research", "Developer Advocate"]
+  },
+  {
+    "id": "2",
+    "company": "IBM",
+    "category": "Infrastructure & Technology",
+    "role": "IBM Quantum Partner Engagement Lead",
+    "level": "Professional",
+    "location": "Bucharest, RO",
+    "link": "https://ibmglobal.avature.net/en_IN/careers/JobDetail?jobId=49497&source=WEB_Search_INDIA",
+    "keywords": ["Infrastructure", "Partnerships"]
+  },
+  {
+    "id": "3",
+    "company": "IBM",
+    "category": "Product Management",
+    "role": "Quantum Engagement Lead, Channel Partnerships",
+    "level": "Professional",
+    "location": "Multiple Cities",
+    "link": "https://ibmglobal.avature.net/en_IN/careers/JobDetail?jobId=51935&source=WEB_Search_INDIA",
+    "keywords": ["Product Management", "Partnerships"]
+  },
+  {
+    "id": "4",
+    "company": "IBM",
+    "category": "Infrastructure & Technology",
+    "role": "Writer – Quantum Computing Web and Product",
+    "level": "Professional",
+    "location": "Multiple Cities",
+    "link": "https://ibmglobal.avature.net/en_IN/careers/JobDetail?jobId=53644&source=WEB_Search_INDIA",
+    "keywords": ["Content", "Writing", "Quantum"]
+  },
+  {
+    "id": "5",
+    "company": "IBM",
+    "category": "Infrastructure & Technology",
+    "role": "Quantum Performance Engineer",
+    "level": "Professional",
+    "location": "Yorktown Heights, US",
+    "link": "https://ibmglobal.avature.net/en_IN/careers/JobDetail?jobId=45819&source=WEB_Search_INDIA",
+    "keywords": ["Performance", "Engineer"]
+  },
+  {
+    "id": "6",
+    "company": "IBM",
+    "category": "Research",
+    "role": "Quantum Coherence Physicist",
+    "level": "Professional",
+    "location": "Yorktown Heights, US",
+    "link": "https://ibmglobal.avature.net/en_IN/careers/JobDetail?jobId=51689&source=WEB_Search_INDIA",
+    "keywords": ["Physics", "Coherence", "Research"]
+  },
+  {
+    "id": "7",
+    "company": "IBM",
+    "category": "Research",
+    "role": "Quantum Mechanical Scientist",
+    "level": "Entry Level",
+    "location": "Yorktown Heights, US",
+    "link": "https://ibmglobal.avature.net/en_IN/careers/JobDetail?jobId=47544&source=WEB_Search_INDIA",
+    "keywords": ["Research", "Scientist", "Mechanical"]
+  },
+  {
+    "id": "8",
+    "company": "IBM",
+    "category": "Research",
+    "role": "Quantum Demonstration Experimentalist",
+    "level": "Professional",
+    "location": "Multiple Cities",
+    "link": "https://ibmglobal.avature.net/en_IN/careers/JobDetail?jobId=44269&source=WEB_Search_INDIA",
+    "keywords": ["Research", "Experimentalist"]
+  },
+  {
+    "id": "9",
+    "company": "IBM",
+    "category": "Infrastructure & Technology",
+    "role": "Cryogenic Assembly Engineer",
+    "level": "Entry Level",
+    "location": "POUGHKEEPSIE, US",
+    "link": "https://ibmglobal.avature.net/en_IN/careers/JobDetail?jobId=40918&source=WEB_Search_INDIA",
+    "keywords": ["Cryogenics", "Hardware", "Assembly"]
+  },
+  {
+    "id": "10",
+    "company": "IBM",
+    "category": "Enterprise Operations",
+    "role": "Social Media Manager",
+    "level": "Professional",
+    "location": "Multiple Cities",
+    "link": "https://ibmglobal.avature.net/en_IN/careers/JobDetail?jobId=49095&source=WEB_Search_INDIA",
+    "keywords": ["Social Media", "Marketing"]
+  }
 ];
+
 
 export const projects: Project[] = [
   { id: 'p1', name: 'Quantum Algorithm Simulator', description: 'Develop a simulator for novel quantum algorithms.', company: 'QuantumLeap', image: 'https://picsum.photos/400/200?random=1', dataAiHint: 'quantum circuit' },
