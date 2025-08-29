@@ -1,4 +1,4 @@
-import type { Application, Job, Project, TrendingSkill, ApplicationStatusBreakdown } from './types';
+import type { Application, Job, Project, TrendingSkill, ApplicationStatusBreakdown, ApplicationTrend } from './types';
 
 export const analytics = {
   totalApplications: 125,
@@ -22,6 +22,15 @@ export const applicationStatusBreakdown: ApplicationStatusBreakdown[] = [
     { status: 'Rejected', value: 25, fill: 'var(--color-rejected)' },
     { status: 'Offered', value: 15, fill: 'var(--color-offered)' },
 ];
+
+export const applicationTrends: ApplicationTrend[] = [
+    { month: 'Jan', applications: 10 },
+    { month: 'Feb', applications: 25 },
+    { month: 'Mar', applications: 40 },
+    { month: 'Apr', applications: 30 },
+    { month: 'May', applications: 50 },
+    { month: 'Jun', applications: 45 },
+]
 
 
 export const applications: Application[] = [

@@ -40,3 +40,8 @@ export type ApplicationStatusBreakdown = {
     value: number;
     fill: string;
 }
+
+export type ApplicationTrend = {
+    month: string;
+    applications: number;
+}

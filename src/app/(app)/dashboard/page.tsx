@@ -11,20 +11,24 @@ import {
   Briefcase,
   FileText,
   Award,
+  LineChart,
+  BarChart,
+  PieChart,
 } from "lucide-react"
 
-import { analytics, trendingSkills, applicationStatusBreakdown } from "@/lib/data"
-import { BarChart, PieChart } from "lucide-react"
+import {
+  analytics,
+  trendingSkills,
+  applicationStatusBreakdown,
+  applicationTrends,
+} from "@/lib/data"
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
-import { Bar, BarChart as RechartsBarChart, Pie, PieChart as RechartsPieChart, ResponsiveContainer, Cell, Tooltip } from 'recharts'
+import { Bar, BarChart as RechartsBarChart, Pie, PieChart as RechartsPieChart, ResponsiveContainer, Cell, Tooltip, XAxis, YAxis, CartesianGrid, Line, LineChart as RechartsLineChart } from 'recharts'
 import { Header } from "@/components/header"
 
-const chartConfig = {
-  views: {
-    label: "Page Views",
-  },
+const barChartConfig = {
   value: {
-    label: "Value",
+    label: "Jobs",
     color: "hsl(var(--chart-1))",
   },
   skill: {
@@ -51,6 +55,13 @@ const pieChartConfig = {
   offered: {
     label: 'Offered',
     color: 'hsl(217, 100%, 65%)', // Blue
+  },
+} satisfies React.ComponentProps<typeof ChartContainer>['config']
+
+const lineChartConfig = {
+  applications: {
+    label: "Applications",
+    color: "hsl(var(--chart-1))",
   },
 } satisfies React.ComponentProps<typeof ChartContainer>['config']
 
@@ -108,6 +119,59 @@ export default function Dashboard() {
             </CardContent>
           </Card>
         </div>
+        <div className="grid gap-8 grid-cols-1">
+            <Card className="transition-all duration-300 hover:shadow-lg">
+                <CardHeader>
+                <CardTitle className="flex items-center gap-2 font-headline">
+                    <LineChart className="h-5 w-5" />
+                    Application Submissions
+                </CardTitle>
+                </CardHeader>
+                <CardContent>
+                <ChartContainer config={lineChartConfig} className="h-[350px] w-full">
+                    <RechartsLineChart
+                    accessibilityLayer
+                    data={applicationTrends}
+                    margin={{
+                        top: 20,
+                        right: 20,
+                        left: 0,
+                        bottom: 20,
+                    }}
+                    >
+                    <CartesianGrid vertical={false} />
+                    <XAxis
+                        dataKey="month"
+                        tickLine={false}
+                        axisLine={false}
+                        tickMargin={8}
+                    />
+                     <YAxis
+                        tickLine={false}
+                        axisLine={false}
+                        tickMargin={8}
+                    />
+                    <ChartTooltip
+                        cursor={false}
+                        content={<ChartTooltipContent indicator="dot" />}
+                    />
+                    <Line
+                        dataKey="applications"
+                        type="monotone"
+                        stroke="var(--color-applications)"
+                        strokeWidth={2}
+                        dot={{
+                        fill: "var(--color-applications)",
+                        }}
+                        activeDot={{
+                        r: 6,
+                        }}
+                    />
+                    </RechartsLineChart>
+                </ChartContainer>
+                </CardContent>
+            </Card>
+        </div>
         <div className="grid gap-8 md:grid-cols-2">
           <Card className="transition-all duration-300 hover:shadow-lg">
             <CardHeader>
@@ -117,13 +181,15 @@ export default function Dashboard() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <ChartContainer config={chartConfig} className="h-[300px] w-full">
-                 <RechartsBarChart accessibilityLayer data={trendingSkills} layout="vertical" margin={{ left: 10 }}>
+              <ChartContainer config={barChartConfig} className="h-[300px] w-full">
+                 <RechartsBarChart accessibilityLayer data={trendingSkills} layout="vertical" margin={{ left: 20, right: 20 }}>
+                    <XAxis type="number" hide />
+                    <YAxis dataKey="skill" type="category" tickLine={false} axisLine={false} tickMargin={10} width={100} />
                     <ChartTooltip
                         cursor={false}
                         content={<ChartTooltipContent indicator="line" />}
                     />
-                    <Bar dataKey="value" layout="vertical" fill="var(--color-value)" radius={4} />
+                    <Bar dataKey="value" layout="vertical" fill="var(--color-value)" radius={5} />
                  </RechartsBarChart>
               </ChartContainer>
             </CardContent>
@@ -139,7 +205,7 @@ export default function Dashboard() {
                 <ChartContainer config={pieChartConfig} className="h-[300px] w-full">
                     <RechartsPieChart>
                         <Tooltip content={<ChartTooltipContent hideLabel />} />
-                        <Pie data={applicationStatusBreakdown} dataKey="value" nameKey="status" innerRadius={60} strokeWidth={5}>
+                        <Pie data={applicationStatusBreakdown} dataKey="value" nameKey="status" innerRadius={60} strokeWidth={5} paddingAngle={5}>
                              {applicationStatusBreakdown.map((entry, index) => (
                                 <Cell key={`cell-${index}`} fill={statusColors[entry.status]} />
                             ))}
