@@ -16,9 +16,6 @@ import {
   SidebarInset,
 } from "@/components/ui/sidebar"
 import type { NavItem } from "@/lib/types"
-import { createClientComponentClient } from "@supabase/auth-helpers-nextjs";
-import { useRouter } from "next/navigation";
-import type { User } from "@supabase/supabase-js";
 
 import {
   LayoutDashboard,
@@ -43,51 +40,7 @@ const navItems: NavItem[] = [
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
-  const [user, setUser] = React.useState<User | null>(null);
-  const [loading, setLoading] = React.useState(true);
-  const router = useRouter();
-  const supabase = createClientComponentClient();
-
-  React.useEffect(() => {
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
-      if (session) {
-        setUser(session.user);
-      } else {
-        router.push("/auth/sign-in");
-      }
-      setLoading(false);
-    });
-    
-    // Initial check
-    const checkUser = async () => {
-        const { data: { user } } = await supabase.auth.getUser();
-        if (user) {
-            setUser(user);
-        } else {
-            router.push("/auth/sign-in");
-        }
-        setLoading(false);
-    };
-    checkUser();
-
-
-    return () => {
-      subscription?.unsubscribe();
-    };
-  }, [router, supabase.auth]);
-
-  if (loading) {
-    return (
-        <div className="flex h-screen w-full items-center justify-center">
-            <Loader2 className="h-12 w-12 animate-spin text-primary" />
-        </div>
-    )
-  }
-
-  if (!user) {
-    return null; // or a redirect component
-  }
-
+  
   return (
     <SidebarProvider>
       <Sidebar>
