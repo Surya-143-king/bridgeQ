@@ -31,10 +31,15 @@ const ImproveMatchesOutputSchema = z.object({
     .number()
     .describe('The AI-improved match score between the student and the job (0-100).'),
   rationale: z
-    .string()
-    .describe('Explanation of why the match score was adjusted, including specific skills and experience factors.'),
-  suggestedImprovements:
-    z.string().describe('Suggestions for the student to improve their profile or skills for a better match.'),
+    .array(z.string())
+    .describe(
+      'An array of strings, where each string is a specific point explaining why the match score was adjusted. Focus on specific skills, experience, and qualifications.'
+    ),
+  suggestedImprovements: z
+    .array(z.string())
+    .describe(
+      'An array of actionable suggestions for the student to improve their profile or skills for a better match.'
+    ),
 });
 
 export type ImproveMatchesOutput = z.infer<typeof ImproveMatchesOutputSchema>;
@@ -47,20 +52,17 @@ const improveMatchesPrompt = ai.definePrompt({
   name: 'improveMatchesPrompt',
   input: {schema: ImproveMatchesInputSchema},
   output: {schema: ImproveMatchesOutputSchema},
-  prompt: `You are an AI-powered matchmaker specializing in connecting students with jobs and internships.
+  prompt: `You are a senior technical recruiter and career coach specializing in the quantum computing and AI sectors. Your task is to provide a detailed and accurate analysis of the match between a student's profile and a job description.
 
-  Analyze the student profile and job description to determine the quality of the match.
-  Consider skills, experience, and preferences of both the student and the job requirements.
-
-  Provide an improved match score based on your analysis.
-  Explain the reasoning behind the adjusted score, focusing on specific skills and experience factors.
-  Suggest improvements for the student to enhance their profile or skills for a better match.
+  Instructions:
+  1.  **Analyze Deeply**: Carefully examine the provided Student Profile and Job Description. Identify key skills (both technical and soft), required experience levels, and any stated preferences or qualifications.
+  2.  **Score Accurately**: Based on your analysis, provide an 'improvedMatchScore' from 0 to 100. This score should be a realistic reflection of the candidate's fit for the role. Do not just rely on the 'currentMatchScore'.
+  3.  **Provide Rationale**: In the 'rationale' array, list the key reasons for your score. Each item in the array should be a concise bullet point. Mention specific skills that are well-aligned and areas where there are gaps.
+  4.  **Suggest Improvements**: In the 'suggestedImprovements' array, provide concrete, actionable steps the student can take to become a stronger candidate for this type of role. Suggestions could include learning new skills, gaining specific project experience, or tailoring their resume.
 
   Student Profile: {{{studentProfile}}}
   Job Description: {{{jobDescription}}}
   Current Match Score: {{{currentMatchScore}}}
-
-  Ensure that the improvedMatchScore is a number between 0 and 100.
   `,
 });
 
@@ -75,4 +77,3 @@ const improveMatchesFlow = ai.defineFlow(
     return output!;
   }
 );
-

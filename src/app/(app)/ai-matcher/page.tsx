@@ -11,7 +11,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Slider } from '@/components/ui/slider';
 import { Textarea } from '@/components/ui/textarea';
-import { Loader2, Lightbulb, Bot, CheckCircle, BrainCircuit } from 'lucide-react';
+import { Loader2, Lightbulb, Bot, CheckCircle, BrainCircuit, ListChecks, ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 
 const formSchema = z.object({
@@ -175,12 +175,19 @@ export default function AiMatcherPage() {
                         <Card>
                             <CardHeader>
                                 <CardTitle className="flex items-center gap-2 font-headline">
-                                    <Bot />
+                                    <ListChecks />
                                     Rationale
                                 </CardTitle>
                             </CardHeader>
                             <CardContent className="text-muted-foreground">
-                                <p>{result.rationale}</p>
+                                <ul className="space-y-2">
+                                    {result.rationale.map((item, index) => (
+                                        <li key={index} className="flex items-start gap-3">
+                                            <ArrowRight className="h-4 w-4 mt-1 text-primary flex-shrink-0"/>
+                                            <span>{item}</span>
+                                        </li>
+                                    ))}
+                                </ul>
                             </CardContent>
                         </Card>
                         <Card>
@@ -191,7 +198,14 @@ export default function AiMatcherPage() {
                                 </CardTitle>
                             </CardHeader>
                             <CardContent className="text-muted-foreground">
-                                <p>{result.suggestedImprovements}</p>
+                                <ul className="space-y-2">
+                                    {result.suggestedImprovements.map((item, index) => (
+                                        <li key={index} className="flex items-start gap-3">
+                                            <ArrowRight className="h-4 w-4 mt-1 text-primary flex-shrink-0"/>
+                                            <span>{item}</span>
+                                        </li>
+                                    ))}
+                                </ul>
                             </CardContent>
                         </Card>
                     </div>
@@ -212,5 +226,3 @@ export default function AiMatcherPage() {
     </>
   );
 }
-
-    
